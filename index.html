@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LibPUBG Top Up</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    background:#ffb400;
+    color:black;
+    padding:15px;
+    border-radius:10px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.card{
+    max-width:450px;
+    margin:20px auto;
+    background:#1d1d1d;
+    padding:20px;
+    border-radius:15px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#ffb400;
+    color:black;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.info{
+    background:#222;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+}
+
+.whatsapp-btn{
+    display:block;
+    text-align:center;
+    background:#25D366;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    text-decoration:none;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🎮 LibPUBG Top Up
+</div>
+
+<div class="card">
+
+<h3>PUBG Player ID</h3>
+<input type="text" id="pubgid" placeholder="Enter your PUBG ID">
+
+<h3>Mobile Money Number</h3>
+<input type="text"
+       id="number"
+       placeholder="077xxxxxxx or 088xxxxxxx"
+       maxlength="10">
+
+<h3>Select UC Package</h3>
+<select id="package">
+    <option>60 UC - $4</option>
+    <option>325 UC - $8</option>
+    <option>660 UC - $13</option>
+    <option>1800 UC - $28</option>
+    <option>3850 UC - $54</option>
+    <option>8100 UC - $104</option>
+</select>
+
+<h3>Upload Payment Screenshot</h3>
+<input type="file"
+       id="screenshot"
+       accept="image/*">
+
+<button onclick="continueAccess()">
+Continue
+</button>
+
+<div id="result"></div>
+
+<a class="whatsapp-btn"
+href="https://wa.me/231776596769?text=Hello%20LibPUBG,%20I%20have%20made%20payment%20for%20my%20UC%20top-up."
+target="_blank">
+📱 Contact Us on WhatsApp
+</a>
+
+</div>
+
+<script>
+function continueAccess(){
+
+    let pubgid = document.getElementById("pubgid").value.trim();
+    let num = document.getElementById("number").value.trim();
+    let screenshot = document.getElementById("screenshot").files[0];
+
+    if(pubgid === ""){
+        alert("Please enter your PUBG Player ID.");
+        return;
+    }
+
+    if(num === ""){
+        alert("Please enter your Mobile Money number.");
+        return;
+    }
+
+    if(num.length !== 10 || !/^\d+$/.test(num)){
+        alert("Please enter a valid 10-digit Mobile Money number.");
+        return;
+    }
+
+    if(!num.startsWith("077") && !num.startsWith("088")){
+        alert("Only 077 and 088 Mobile Money numbers are allowed.");
+        return;
+    }
+
+    if(!screenshot){
+        alert("Please upload the screenshot showing payment was sent to 0888750220.");
+        return;
+    }
+
+    let pack = document.getElementById("package");
+    let selected = pack.options[pack.selectedIndex].text;
+
+    let orderNumber = "LP" + Math.floor(Math.random() * 1000000);
+
+    document.getElementById("result").innerHTML = `
+        <div class="info">
+
+            <h3>Order Submitted Successfully</h3>
+
+            <p><b>Order Number:</b> ${orderNumber}</p>
+
+            <p><b>PUBG ID:</b> ${pubgid}</p>
+
+            <p><b>Mobile Money Number:</b> ${num}</p>
+
+            <p><b>Package:</b> ${selected}</p>
+
+            <p><b>Payment Number:</b> 0888750220</p>
+
+            <p><b>Screenshot:</b> Uploaded ✓</p>
+
+            <p><b>WhatsApp:</b> 0776596769</p>
+
+            <p><b>Email:</b> kingzanser55@gmail.com</p>
+
+            <p style="color:lightgreen;">
+                ✔ Your order is under review. Please send the same screenshot through WhatsApp for faster processing.
+            </p>
+
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
